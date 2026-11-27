@@ -1,9 +1,16 @@
 /**
  * Bharat Nadar - Developer Portfolio (Vanilla JS, ES6+)
- * Original features: scroll spy, mobile drawer, project filter, reveal on scroll,
- * copy email with fallback + toast, back to top, dynamic year.
- * New: scroll progress bar, header state, mobile sticky action bar,
- * stat count-up, accessible filter tabs, drawer focus/aria handling.
+ * Features:
+ * - Bright / Dark mode theme toggle with localStorage persistence
+ * - Mobile navigation drawer with ARIA accessibility
+ * - Scroll spy for active navigation highlighting
+ * - IntersectionObserver reveal animations on scroll
+ * - Accessible category tabs & project filtering
+ * - Scroll progress bar & sticky header states
+ * - Mobile sticky action bar
+ * - Animated numerical counter on scroll
+ * - One-click clipboard email copy with visual toast confirmation
+ * - Smooth back-to-top scrolling
  */
 document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
@@ -12,11 +19,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hasIO = 'IntersectionObserver' in window;
 
-    // Dynamic year
+    // Dynamic year in footer
     const yearEl = document.getElementById('current-year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+    }
 
-    // Theme toggle (Bright mode default, Dark mode support)
+    // -------------------------------------------------------------------------
+    // Theme Toggle (Bright Mode Default, Dark Mode Supported)
+    // -------------------------------------------------------------------------
     const themeToggles = document.querySelectorAll('#theme-toggle, #mobile-theme-btn');
     const metaThemeColor = document.getElementById('meta-theme-color');
 
@@ -36,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    // Read initial theme (from inline head script or attribute, default light)
     const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
     updateThemeUI(initialTheme === 'dark');
 
@@ -50,10 +62,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Mobile drawer
+    // -------------------------------------------------------------------------
+    // Mobile Drawer Navigation
+    // -------------------------------------------------------------------------
     const toggle = document.getElementById('mobile-toggle');
     const drawer = document.getElementById('mobile-drawer');
+
     const setDrawer = (open) => {
+        if (!drawer || !toggle) return;
         drawer.classList.toggle('is-active', open);
         drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -66,6 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         document.body.style.overflow = open ? 'hidden' : '';
     };
+
     if (toggle && drawer) {
         toggle.addEventListener('click', () => setDrawer(!drawer.classList.contains('is-active')));
         drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
@@ -75,28 +92,35 @@ document.addEventListener('DOMContentLoaded', () => {
                 toggle.focus();
             }
         });
-        // Close drawer if resized to desktop
         window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => {
             if (e.matches) setDrawer(false);
         });
     }
 
-    // Scroll spy (desktop nav + mobile drawer links)
+    // -------------------------------------------------------------------------
+    // Scroll Spy (Desktop Navigation & Mobile Links)
+    // -------------------------------------------------------------------------
     const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
     const sections = document.querySelectorAll('main section[id]');
+
     if (hasIO && sections.length) {
         const spy = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
                 const id = entry.target.id;
-                navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                });
             });
         }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
         sections.forEach(s => spy.observe(s));
     }
 
-    // Reveal on scroll
+    // -------------------------------------------------------------------------
+    // Scroll Reveal Animations
+    // -------------------------------------------------------------------------
     const reveals = document.querySelectorAll('.reveal-on-scroll');
+
     if (hasIO && reveals.length) {
         const revealIO = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
@@ -105,15 +129,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     obs.unobserve(entry.target);
                 }
             });
-        }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
-        reveals.forEach(el => revealIO.observe(el));
+        }, { rootMargin: '0px 0px -20px 0px', threshold: 0.05 });
+
+        reveals.forEach(el => {
+            // If already in viewport on load, reveal immediately
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                el.classList.add('is-revealed');
+            } else {
+                revealIO.observe(el);
+            }
+        });
     } else {
         reveals.forEach(el => el.classList.add('is-revealed'));
     }
 
-    // Project filtering (accessible tabs)
+    // -------------------------------------------------------------------------
+    // Project Category Filtering
+    // -------------------------------------------------------------------------
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.project-card[data-category]');
+
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => {
@@ -130,7 +166,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Header state, progress bar, mobile action bar (one rAF-throttled scroll handler)
+    // -------------------------------------------------------------------------
+    // Header Scroll State, Progress Bar & Mobile Sticky Action Bar
+    // -------------------------------------------------------------------------
     const header = document.getElementById('site-header');
     const progress = document.getElementById('progress');
     const actionBar = document.getElementById('action-bar');
@@ -141,16 +179,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const onScroll = () => {
         const y = window.scrollY;
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (header) header.classList.toggle('is-scrolled', y > 8);
-        if (progress && max > 0) progress.style.transform = `scaleX(${Math.min(y / max, 1)})`;
+        if (header) {
+            header.classList.toggle('is-scrolled', y > 8);
+        }
+        if (progress && max > 0) {
+            progress.style.transform = `scaleX(${Math.min(y / max, 1)})`;
+        }
         if (actionBar && hero && contact) {
-            // Show after the hero CTAs scroll away; hide once the full contact section is on screen
             const heroBottom = hero.offsetTop + hero.offsetHeight * 0.6;
             const contactTop = contact.offsetTop - window.innerHeight * 0.4;
             actionBar.classList.toggle('is-visible', y > heroBottom && y < contactTop);
         }
         ticking = false;
     };
+
     window.addEventListener('scroll', () => {
         if (!ticking) {
             requestAnimationFrame(onScroll);
@@ -159,14 +201,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     onScroll();
 
-    // Stat count-up (runs once when stats come into view)
+    // -------------------------------------------------------------------------
+    // Stat Counters Animation
+    // -------------------------------------------------------------------------
     const counters = document.querySelectorAll('[data-count]');
+
     const format = (el, value) => {
         const dec = parseInt(el.dataset.dec || '0', 10);
         el.textContent = (el.dataset.prefix || '') + value.toFixed(dec) + (el.dataset.suffix || '');
     };
+
     const runCounter = (el) => {
         const target = parseFloat(el.dataset.count);
+        if (isNaN(target)) return;
         if (reduceMotion) return format(el, target);
         const duration = 1200;
         const start = performance.now();
@@ -177,6 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         requestAnimationFrame(step);
     };
+
     if (hasIO && counters.length) {
         const countIO = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
@@ -185,11 +233,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.6 });
+        }, { threshold: 0.2 });
         counters.forEach(el => countIO.observe(el));
+    } else {
+        counters.forEach(el => runCounter(el));
     }
 
-    // Copy email with fallback + toast
+    // -------------------------------------------------------------------------
+    // Clipboard Email Copy + Toast
+    // -------------------------------------------------------------------------
     const copyBtn = document.getElementById('copy-email-btn');
     const toast = document.getElementById('toast-alert');
     const email = 'bharatnadar64@gmail.com';
@@ -208,7 +260,12 @@ document.addEventListener('DOMContentLoaded', () => {
         copyBtn.addEventListener('click', async () => {
             let ok = false;
             if (navigator.clipboard && window.isSecureContext) {
-                try { await navigator.clipboard.writeText(email); ok = true; } catch (_) { ok = false; }
+                try {
+                    await navigator.clipboard.writeText(email);
+                    ok = true;
+                } catch (_) {
+                    ok = false;
+                }
             }
             if (!ok) {
                 try {
@@ -220,13 +277,31 @@ document.addEventListener('DOMContentLoaded', () => {
                     ta.select();
                     ok = document.execCommand('copy');
                     document.body.removeChild(ta);
-                } catch (_) { ok = false; }
+                } catch (_) {
+                    ok = false;
+                }
             }
             showToast(ok ? 'Email address copied to clipboard!' : `Email: ${email}`);
         });
     }
 
-    // Back to top
+    // -------------------------------------------------------------------------
+    // Interactive Cursor Spotlight (Linear / Vercel style)
+    // -------------------------------------------------------------------------
+    const spotlightCards = document.querySelectorAll('.card, .project-card, .stat, .contact-card, .skill-card');
+    spotlightCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+
+    // -------------------------------------------------------------------------
+    // Back to Top Button
+    // -------------------------------------------------------------------------
     const topBtn = document.getElementById('back-to-top');
     if (topBtn) {
         topBtn.addEventListener('click', (e) => {
