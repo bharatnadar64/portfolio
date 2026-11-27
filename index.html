@@ -8,7 +8,8 @@
   <meta name="description"
     content="Bharat Nadar is a Mumbai-based full-stack developer (MCA, 9.55 CGPA B.Sc. IT) who builds reliable web apps and applied-AI tools. Open to software engineering roles.">
   <meta name="author" content="Bharat Nadar">
-  <meta name="theme-color" content="#0B0E1A">
+  <meta name="theme-color" content="#0B0F17">
+  <meta name="theme-color" content="#F8FAFC" id="meta-theme-color">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bharat Nadar | Full-Stack Software Developer">
   <meta property="og:description"
@@ -19,9 +20,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', '#090D16');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) { }
+    })();
+  </script>
 </head>
 
 <body>
@@ -66,6 +81,25 @@
         <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
         <circle cx="12" cy="10" r="3" />
       </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="16" x2="12" y2="12" />
+        <line x1="12" y1="8" x2="12.01" y2="8" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" />
+        <line x1="12" y1="1" x2="12" y2="3" />
+        <line x1="12" y1="21" x2="12" y2="23" />
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+        <line x1="1" y1="12" x2="3" y2="12" />
+        <line x1="21" y1="12" x2="23" y2="12" />
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </symbol>
     </defs>
   </svg>
 
@@ -82,6 +116,14 @@
         <a href="#education" class="nav-link">Education</a>
       </nav>
       <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="i icon-sun" aria-hidden="true">
+            <use href="#i-sun" />
+          </svg>
+          <svg class="i icon-moon" aria-hidden="true">
+            <use href="#i-moon" />
+          </svg>
+        </button>
         <a href="#contact" class="btn btn-hire btn-sm nav-cta">Connect</a>
         <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu"
           aria-expanded="false" aria-controls="mobile-drawer">
@@ -105,6 +147,15 @@
       <a href="#education" class="mobile-nav-link">Education</a>
     </nav>
     <div class="mobile-drawer-footer">
+      <button type="button" class="btn btn-secondary mobile-theme-btn" id="mobile-theme-btn">
+        <svg class="i icon-sun" aria-hidden="true">
+          <use href="#i-sun" />
+        </svg>
+        <svg class="i icon-moon" aria-hidden="true">
+          <use href="#i-moon" />
+        </svg>
+        <span class="theme-btn-label">Switch theme</span>
+      </button>
       <a href="mailto:bharatnadar64@gmail.com" class="btn btn-hire"><svg class="i">
           <use href="#i-mail" />
         </svg>Email Bharat</a>
@@ -122,7 +173,7 @@
       <span id="top"></span>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="status-pill"><span class="dot" aria-hidden="true"></span>Open to software engineering roles</p>
+          <p class="status-pill"><span class="dot" aria-hidden="true"></span>software engineer</p>
           <h1 class="hero-name">Bharat Nadar</h1>
           <p class="hero-headline">I build full-stack products that stay reliable under real-world pressure.</p>
           <p class="hero-sub">Full-stack developer in Mumbai, working across Node.js, React, Spring Boot and applied AI.
@@ -149,7 +200,7 @@
         </div>
 
         <figure class="hero-photo">
-          <img src="./assets/images/face.jpg" alt="Portrait of Bharat Nadar" width="320" height="320"
+          <img src="./assets/images/face.jpg" alt="Portrait of Bharat Nadar" width="390" height="508"
             fetchpriority="high">
           <figcaption><svg class="i">
               <use href="#i-pin" />
@@ -185,6 +236,20 @@
         <div class="section-header">
           <h2 class="section-title">Projects you can open and try</h2>
           <p class="section-subtitle">Real problems, shipped solutions. Live demos and source code linked on every card.
+          </p>
+        </div>
+
+        <div class="deployment-note reveal-on-scroll">
+          <div class="deployment-note-badge">
+            <svg class="i" aria-hidden="true">
+              <use href="#i-info" />
+            </svg>
+            <span>Live Demo Architecture Note</span>
+          </div>
+          <p class="deployment-note-text">
+            Frontend interfaces are continuously available 24/7 on global edge CDNs for instant loading. Backend
+            microservices are deployed on cost-efficient cloud hosting (Render free tier), which may require a 30–50
+            second cold-start spin-up on initial API requests before reaching full speed.
           </p>
         </div>
 

@@ -16,6 +16,40 @@ document.addEventListener('DOMContentLoaded', () => {
     const yearEl = document.getElementById('current-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+    // Theme toggle (Bright mode default, Dark mode support)
+    const themeToggles = document.querySelectorAll('#theme-toggle, #mobile-theme-btn');
+    const metaThemeColor = document.getElementById('meta-theme-color');
+
+    const updateThemeUI = (isDark) => {
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (metaThemeColor) {
+            metaThemeColor.setAttribute('content', isDark ? '#090D16' : '#F8FAFC');
+        }
+        themeToggles.forEach(btn => {
+            const nextMode = isDark ? 'bright' : 'dark';
+            btn.setAttribute('aria-label', `Switch to ${nextMode} theme`);
+            btn.setAttribute('title', `Switch to ${nextMode} theme`);
+            const label = btn.querySelector('.theme-btn-label');
+            if (label) {
+                label.textContent = isDark ? 'Switch to Bright Mode' : 'Switch to Dark Mode';
+            }
+        });
+    };
+
+    const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    updateThemeUI(initialTheme === 'dark');
+
+    themeToggles.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const nextDark = !isCurrentlyDark;
+            try {
+                localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+            } catch (_) {}
+            updateThemeUI(nextDark);
+        });
+    });
+
     // Mobile drawer
     const toggle = document.getElementById('mobile-toggle');
     const drawer = document.getElementById('mobile-drawer');
