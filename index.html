@@ -4,22 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bharat Nadar | Full-Stack Software Developer, Mumbai</title>
+  <title>Bharat Nadar | Data &amp; Analytics &middot; Technology Consulting</title>
   <meta name="description"
-    content="Bharat Nadar is a Mumbai-based full-stack developer (MCA, 9.55 CGPA B.Sc. IT) who builds reliable web apps and applied-AI tools. Open to software engineering roles.">
+    content="Bharat Nadar — Associate Consultant Intern (Data & Analytics) and MCA candidate in Mumbai. Focused on SQL, Python, Power BI, and data engineering fundamentals.">
   <meta name="author" content="Bharat Nadar">
-  <meta name="theme-color" content="#F8FAFC" id="meta-theme-color">
+  <meta name="theme-color" content="#F4F6F9" id="meta-theme-color">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Bharat Nadar | Full-Stack Software Developer">
+  <meta property="og:title" content="Bharat Nadar | Data & Analytics">
   <meta property="og:description"
-    content="Full-stack developer building practical web apps, automation tools and scalable software. Open to software engineering roles.">
+    content="Associate Consultant Intern – Data & Analytics. SQL, Python, Power BI, and technology consulting.">
   <meta property="og:image" content="./assets/images/face.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <script>
@@ -29,7 +29,7 @@
         if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
           var meta = document.getElementById('meta-theme-color');
-          if (meta) meta.setAttribute('content', '#090D16');
+          if (meta) meta.setAttribute('content', '#0B131E');
         } else {
           document.documentElement.setAttribute('data-theme', 'light');
         }
@@ -59,9 +59,6 @@
         <path
           d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" />
       </symbol>
-      <symbol id="i-code" viewBox="0 0 24 24">
-        <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
-      </symbol>
       <symbol id="i-ext" viewBox="0 0 24 24">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" />
       </symbol>
@@ -85,6 +82,9 @@
         <line x1="12" y1="16" x2="12" y2="12" />
         <line x1="12" y1="8" x2="12.01" y2="8" />
       </symbol>
+      <symbol id="i-cmd" viewBox="0 0 24 24">
+        <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+      </symbol>
       <symbol id="i-sun" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="5" />
         <line x1="12" y1="1" x2="12" y2="3" />
@@ -106,24 +106,27 @@
 
   <header class="site-header" id="site-header">
     <div class="container nav-container">
-      <a href="#top" class="nav-brand" aria-label="Bharat Nadar, back to top">bharat<span>.</span>dev</a>
+      <a href="#top" class="nav-brand">Bharat Nadar<span class="brand-tag">Data &amp; Analytics</span></a>
       <nav class="nav-menu" aria-label="Primary">
-        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#about-me" class="nav-link">About</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
         <a href="#leadership" class="nav-link">Leadership</a>
         <a href="#education" class="nav-link">Education</a>
       </nav>
       <div class="nav-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-          <svg class="i icon-sun" aria-hidden="true">
-            <use href="#i-sun" />
-          </svg>
-          <svg class="i icon-moon" aria-hidden="true">
-            <use href="#i-moon" />
-          </svg>
+        <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Open quick actions" title="Quick Actions (Ctrl+K)">
+          <svg class="i" aria-hidden="true"><use href="#i-cmd" /></svg>
+          <span>Quick Menu</span>
+          <kbd>Ctrl+K</kbd>
         </button>
-        <a href="#contact" class="btn btn-hire btn-sm nav-cta">Connect</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="i icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+          <svg class="i icon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm nav-cta" id="nav-resume-btn">Resume</button>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Contact</a>
         <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu"
           aria-expanded="false" aria-controls="mobile-drawer">
           <svg class="icon-menu" viewBox="0 0 24 24">
@@ -139,284 +142,261 @@
 
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <nav class="mobile-nav-list" aria-label="Mobile">
-      <a href="#projects" class="mobile-nav-link">Projects</a>
+      <a href="#about-me" class="mobile-nav-link">About</a>
       <a href="#skills" class="mobile-nav-link">Skills</a>
       <a href="#experience" class="mobile-nav-link">Experience</a>
+      <a href="#projects" class="mobile-nav-link">Projects</a>
       <a href="#leadership" class="mobile-nav-link">Leadership</a>
       <a href="#education" class="mobile-nav-link">Education</a>
     </nav>
     <div class="mobile-drawer-footer">
       <button type="button" class="btn btn-secondary mobile-theme-btn" id="mobile-theme-btn">
-        <svg class="i icon-sun" aria-hidden="true">
-          <use href="#i-sun" />
-        </svg>
-        <svg class="i icon-moon" aria-hidden="true">
-          <use href="#i-moon" />
-        </svg>
+        <svg class="i icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+        <svg class="i icon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
         <span class="theme-btn-label">Switch theme</span>
       </button>
-      <a href="mailto:bharatnadar64@gmail.com" class="btn btn-hire"><svg class="i">
+      <a href="mailto:bharatnadar64@gmail.com" class="btn btn-primary"><svg class="i">
           <use href="#i-mail" />
         </svg>Email Bharat</a>
-      <a href="./assets/documents/bharat-resume.pdf" download="bharat-resume.pdf" class="btn btn-secondary"><svg
+      <a href="./assets/documents/bharat-resume.pdf" download="Bharat_Nadar_Resume.pdf" class="btn btn-secondary"><svg
           class="i">
           <use href="#i-dl" />
-        </svg>Download resume</a>
+        </svg>Download Resume</a>
     </div>
   </div>
 
   <main id="main-content">
 
     <!-- HERO -->
-    <section class="hero" id="about">
-      <span id="top"></span>
+    <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="status-pill"><span class="dot" aria-hidden="true"></span>Open to software engineering roles</p>
+          <div class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Associate Consultant Intern &ndash; Data &amp; Analytics</span>
+          </div>
           <h1 class="hero-name">Bharat Nadar</h1>
-          <p class="hero-headline">I build full-stack products that stay reliable under real-world pressure.</p>
-          <p class="hero-sub">Full-stack developer in Mumbai, working across Node.js, React, Spring Boot and applied AI.
-            Currently completing an MCA at SIESCOMS.</p>
+          <p class="hero-headline">Turning raw data into structured business decisions across BI, SQL, Python, and
+            technology consulting.</p>
+          <p class="hero-sub">MCA candidate at SIESCOMS, Mumbai (9.55 CGPA in B.Sc. IT). Combining database
+            engineering foundations with clear analytical storytelling for technical and executive teams.</p>
 
           <div class="hero-cta">
-            <a href="mailto:bharatnadar64@gmail.com" class="btn btn-hire"><svg class="i">
+            <a href="mailto:bharatnadar64@gmail.com" class="btn btn-primary"><svg class="i">
                 <use href="#i-mail" />
               </svg>Email me</a>
-            <a href="./assets/documents/bharat-resume.pdf" download="bharat-resume.pdf" class="btn btn-secondary"
-              id="hero-resume-btn"><svg class="i">
+            <button type="button" class="btn btn-secondary" id="hero-resume-btn"><svg class="i">
                 <use href="#i-dl" />
-              </svg>Resume</a>
+              </svg>View Resume</button>
             <a href="https://linkedin.com/in/bharat-nadar-80ab6426a" target="_blank" rel="noopener noreferrer"
               class="btn btn-secondary"><svg class="i">
                 <use href="#i-in" />
               </svg>LinkedIn</a>
           </div>
-          <p class="hero-links">
+          <div class="hero-links">
             <a href="https://github.com/bharatnadar64" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://leetcode.com/u/bharatnadar64/" target="_blank" rel="noopener noreferrer">LeetCode</a>
-            <a href="#projects">See my projects</a>
-          </p>
+            <a href="#skills">Explore Capabilities</a>
+            <a href="#projects">Repositories</a>
+          </div>
         </div>
 
-        <figure class="hero-photo">
-          <div class="photo-wrapper">
+        <aside class="hero-profile-card">
+          <figure class="hero-photo">
             <img src="./assets/images/face.jpg" alt="Portrait of Bharat Nadar" width="390" height="508"
               fetchpriority="high">
-            <div class="photo-badge">
-              <span class="badge-dot" aria-hidden="true"></span>
-              <span>Available for Hire</span>
+          </figure>
+          <div class="profile-meta">
+            <div class="profile-meta-row">
+              <span class="meta-k">Location</span>
+              <span class="meta-v"><svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>Mumbai, India</span>
+            </div>
+            <div class="profile-meta-row">
+              <span class="meta-k">Education</span>
+              <span class="meta-v">MCA &middot; SIESCOMS</span>
+            </div>
+            <div class="profile-meta-row">
+              <span class="meta-k">Core Stack</span>
+              <span class="meta-v">SQL &middot; Python &middot; Power BI</span>
             </div>
           </div>
-          <figcaption><svg class="i">
-              <use href="#i-pin" />
-            </svg>Mumbai, India</figcaption>
-        </figure>
+        </aside>
       </div>
 
       <div class="container">
-        <dl class="stats">
+        <dl class="stats" aria-label="Academic and leadership metrics">
           <div class="stat">
-            <dt>B.Sc. IT CGPA, rank holder</dt>
+            <dt>B.Sc. IT CGPA, Rank Holder</dt>
             <dd><span data-count="9.55" data-dec="2">9.55</span></dd>
           </div>
           <div class="stat">
-            <dt>Learners mentored</dt>
+            <dt>Learners Mentored in Tech</dt>
             <dd><span data-count="80" data-suffix="+">80+</span></dd>
           </div>
           <div class="stat">
-            <dt>IndiaNext Hackathon 2026, team lead</dt>
+            <dt>IndiaNext Hackathon 2026</dt>
             <dd><span data-count="40" data-prefix="Top ">Top 40</span><small>/229</small></dd>
           </div>
           <div class="stat">
-            <dt>NIMCET 2025 all-India rank</dt>
+            <dt>NIMCET 2025 All-India Rank</dt>
             <dd><span data-count="1050" data-prefix="AIR ">AIR 1050</span></dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
+    <!-- ABOUT & RECRUITER HIRING LENS -->
+    <section class="section" id="about-me">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Projects you can open and try</h2>
-          <p class="section-subtitle">Real problems, shipped solutions. Live demos and source code linked on every card.
-          </p>
+          <span class="section-kicker">Executive Summary</span>
+          <h2 class="section-title">About &amp; Role Fit</h2>
+          <p class="section-subtitle">Select a hiring lens below to see how my background aligns with your team&rsquo;s
+            needs.</p>
         </div>
 
-        <div class="deployment-note reveal-on-scroll">
-          <div class="deployment-note-badge">
-            <svg class="i" aria-hidden="true">
-              <use href="#i-info" />
-            </svg>
-            <span>Live Demo Architecture Note</span>
+        <div class="about-layout">
+          <div class="card reveal-on-scroll about-story">
+            <h3>Background</h3>
+            <p>I am an <strong>Associate Consultant Intern &ndash; Data &amp; Analytics</strong> currently pursuing a
+              Master of Computer Applications (MCA) at SIES College of Management Studies, Mumbai, after graduating with
+              a <strong>9.55 CGPA</strong> in B.Sc. Information Technology.</p>
+            <p>With experience spanning data analytics, SQL querying, Python processing, and teaching 80+ learners, I
+              focus on translating ambiguous business problems into clean data workflows and clear executive insights.</p>
           </div>
-          <p class="deployment-note-text">
-            Frontend interfaces are continuously available 24/7 on global edge CDNs for instant loading. Backend
-            microservices are deployed on cost-efficient cloud hosting (Render free tier), which may require a 30–50
-            second cold-start spin-up on initial API requests before reaching full speed.
-          </p>
+
+          <div class="card reveal-on-scroll lens-card">
+            <div class="lens-tabs" role="tablist" aria-label="Hiring lens">
+              <button type="button" class="lens-tab active" data-lens="analyst" role="tab" aria-selected="true">Data Analyst</button>
+              <button type="button" class="lens-tab" data-lens="bi" role="tab" aria-selected="false">BI &amp; Reporting</button>
+              <button type="button" class="lens-tab" data-lens="engineering" role="tab" aria-selected="false">Data Engineering</button>
+              <button type="button" class="lens-tab" data-lens="consulting" role="tab" aria-selected="false">Tech Consulting</button>
+            </div>
+            <div class="lens-panel" id="lens-panel" aria-live="polite">
+              <h4 id="lens-title">Data Analyst Focus</h4>
+              <p id="lens-desc">Turning raw operational tables into clean datasets, statistical summaries, and clear answers to business questions using SQL, Python (Pandas/NumPy), and Excel.</p>
+              <div class="lens-tags" id="lens-tags">
+                <span>SQL Querying</span>
+                <span>Exploratory Data Analysis</span>
+                <span>Data Cleaning</span>
+                <span>Excel &amp; Python</span>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Project categories">
-          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-btn" data-filter="fullstack" role="tab"
-            aria-selected="false">Full-stack</button>
-          <button type="button" class="filter-btn" data-filter="automation" role="tab"
-            aria-selected="false">Automation</button>
-          <button type="button" class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Systems</button>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card reveal-on-scroll" data-category="fullstack">
-            <div class="project-top"><span class="badge badge-hot">Used at SIESCOMS Pixels 2026</span></div>
-            <h3 class="project-title">MindCompile</h3>
-            <p class="project-kicker">Contest platform for competitive and blind coding</p>
-            <p class="project-description">Full-stack contest execution platform with real-time submission evaluation.
-            </p>
-            <ul class="project-points">
-              <li><strong>Integrity:</strong> automated cheating detection with instant disqualification workflows.</li>
-              <li><strong>Live ops:</strong> dynamic problem visibility and real-time score tracking.</li>
-            </ul>
-            <div class="project-tags">
-              <span>JavaScript</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://mind-compile-siescoms.onrender.com/" target="_blank" rel="noopener noreferrer"
-                class="btn btn-primary btn-sm"><svg class="i">
-                  <use href="#i-ext" />
-                </svg>Live demo</a>
-              <a href="https://github.com/bharatnadar64/mind-compile" target="_blank" rel="noopener noreferrer"
-                class="btn btn-secondary btn-sm"><svg class="i">
-                  <use href="#i-gh" />
-                </svg>Source</a>
-            </div>
-          </article>
-
-          <article class="project-card reveal-on-scroll" data-category="fullstack">
-            <div class="project-top"><span class="badge badge-cyan">Live web app</span></div>
-            <h3 class="project-title">Zyra</h3>
-            <p class="project-kicker">Mobile-first e-commerce storefront</p>
-            <p class="project-description">Responsive shop with promo banners, multi-category catalogs and interactive
-              shopping flows.</p>
-            <ul class="project-points">
-              <li><strong>Consistency:</strong> fluid catalog navigation and fast loads on every device.</li>
-              <li><strong>Cart state:</strong> dynamic counters and instant item feedback.</li>
-            </ul>
-            <div class="project-tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Responsive
-                UI</span></div>
-            <div class="project-actions">
-              <a href="https://zyra-client-five.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn btn-primary btn-sm"><svg class="i">
-                  <use href="#i-ext" />
-                </svg>Live demo</a>
-              <span class="badge" title="Source repository is private">Private repo</span>
-            </div>
-          </article>
-
-          <article class="project-card reveal-on-scroll" data-category="automation tools">
-            <div class="project-top"><span class="badge badge-ok">Automation</span></div>
-            <h3 class="project-title">ChatMaster</h3>
-            <p class="project-kicker">WhatsApp desktop automation engine</p>
-            <p class="project-description">Python engine that monitors incoming chats and runs unattended response
-              workflows.</p>
-            <ul class="project-points">
-              <li><strong>Less manual work:</strong> repetitive replies automated with PyAutoGUI and Pyperclip.</li>
-              <li><strong>Unattended dispatch:</strong> background parsing and replies via OS-level hooks.</li>
-            </ul>
-            <div class="project-tags"><span>Python</span><span>PyAutoGUI</span><span>Pyperclip</span><span>Neural
-                Networks</span></div>
-            <div class="project-actions">
-              <a href="https://github.com/bharatnadar64/ChatMaster_WhatsApp" target="_blank" rel="noopener noreferrer"
-                class="btn btn-secondary btn-sm"><svg class="i">
-                  <use href="#i-gh" />
-                </svg>Source</a>
-            </div>
-          </article>
-
-          <article class="project-card reveal-on-scroll" data-category="tools">
-            <div class="project-top"><span class="badge">Systems &amp; DSA</span></div>
-            <h3 class="project-title">Advanced File Manager</h3>
-            <p class="project-kicker">Java directory analyzer and file organizer</p>
-            <p class="project-description">High-performance utility for directory traversal, batch classification and
-              format separation.</p>
-            <ul class="project-points">
-              <li><strong>Clutter:</strong> automated grouping across many file extensions.</li>
-              <li><strong>Speed:</strong> HashMaps and HashSets for fast indexing and duplicate detection.</li>
-            </ul>
-            <div class="project-tags"><span>Java</span><span>Data Structures</span><span>File I/O</span></div>
-            <div class="project-actions">
-              <a href="https://github.com/bharatnadar64/File-Seperator" target="_blank" rel="noopener noreferrer"
-                class="btn btn-secondary btn-sm"><svg class="i">
-                  <use href="#i-gh" />
-                </svg>Source</a>
-            </div>
-          </article>
-        </div>
-
-        <a class="more-repos reveal-on-scroll" href="https://github.com/bharatnadar64?tab=repositories" target="_blank"
-          rel="noopener noreferrer">
-          <svg class="i">
-            <use href="#i-gh" />
-          </svg>
-          <span><strong>More on GitHub</strong><small>Utilities, coursework and open-source experiments</small></span>
-          <svg class="i">
-            <use href="#i-ext" />
-          </svg>
-        </a>
       </div>
     </section>
 
-    <!-- SKILLS -->
+    <!-- TECHNICAL SKILLS & WORKFLOW EXPLORER -->
     <section class="section" id="skills">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Skills across the stack</h2>
-          <p class="section-subtitle">Used in projects, coursework and teaching.</p>
+          <span class="section-kicker">Capabilities</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-subtitle">Filter by domain or inspect practical analytical workflows below.</p>
         </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Skill categories">
+          <button type="button" class="filter-btn active" data-skill-filter="all" role="tab" aria-selected="true">All Skills</button>
+          <button type="button" class="filter-btn" data-skill-filter="bi" role="tab" aria-selected="false">Analytics &amp; BI</button>
+          <button type="button" class="filter-btn" data-skill-filter="programming" role="tab" aria-selected="false">Programming &amp; Data</button>
+          <button type="button" class="filter-btn" data-skill-filter="engineering" role="tab" aria-selected="false">Data Engineering</button>
+          <button type="button" class="filter-btn" data-skill-filter="ai" role="tab" aria-selected="false">AI &amp; Tech</button>
+          <button type="button" class="filter-btn" data-skill-filter="consulting" role="tab" aria-selected="false">Consulting</button>
+        </div>
+
         <div class="skills-grid">
-          <div class="skill-card reveal-on-scroll">
-            <h3>Languages</h3>
-            <div class="chips"><span>C</span><span>C++</span><span>Python</span><span>Java</span><span>JavaScript</span>
-            </div>
-          </div>
-          <div class="skill-card reveal-on-scroll">
-            <h3>Frontend</h3>
-            <div class="chips"><span>React.js</span><span>HTML5</span><span>CSS3</span><span>Tailwind CSS</span></div>
-          </div>
-          <div class="skill-card reveal-on-scroll">
-            <h3>Backend</h3>
-            <div class="chips"><span>Node.js</span><span>Express.js</span><span>Spring Boot</span><span>REST
-                APIs</span><span>Stripe</span></div>
-          </div>
-          <div class="skill-card reveal-on-scroll">
-            <h3>Databases</h3>
+          <div class="skill-card reveal-on-scroll" data-skill-cat="bi">
+            <h3>Data Analytics &amp; BI</h3>
             <div class="chips">
-              <span>PostgreSQL</span><span>MongoDB</span><span>MySQL</span><span>Redis</span><span>Firebase</span>
+              <span>SQL</span>
+              <span>Microsoft Power BI</span>
+              <span>Microsoft Excel</span>
+              <span>Data Visualization</span>
+              <span>Dashboard Development</span>
+              <span>Exploratory Data Analysis</span>
             </div>
           </div>
-          <div class="skill-card reveal-on-scroll">
-            <h3>AI &amp; data</h3>
-            <div class="chips"><span>Spring AI</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span></div>
+
+          <div class="skill-card reveal-on-scroll" data-skill-cat="programming">
+            <h3>Programming &amp; Data Processing</h3>
+            <div class="chips">
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>Data Cleaning</span>
+              <span>Data Manipulation</span>
+              <span>Statistical Analysis Fundamentals</span>
+            </div>
           </div>
-          <div class="skill-card reveal-on-scroll">
-            <h3>DevOps &amp; cloud</h3>
-            <div class="chips"><span>Docker</span><span>Git &amp; GitHub</span><span>Vercel</span><span>Render</span>
+
+          <div class="skill-card reveal-on-scroll" data-skill-cat="engineering">
+            <h3>Data Engineering Foundations</h3>
+            <div class="chips">
+              <span>ETL Concepts</span>
+              <span>Data Pipelines</span>
+              <span>Data Warehousing Fundamentals</span>
+              <span>Database Management</span>
+              <span>Data Integration</span>
+              <span>Big Data Fundamentals</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal-on-scroll" data-skill-cat="ai">
+            <h3>AI &amp; Emerging Tech</h3>
+            <div class="chips">
+              <span>Artificial Intelligence</span>
+              <span>Machine Learning Fundamentals</span>
+              <span>Generative AI</span>
+              <span>AI-Assisted Analytics</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal-on-scroll skill-card-wide" data-skill-cat="consulting">
+            <h3>Consulting &amp; Business</h3>
+            <div class="chips">
+              <span>Business Analysis</span>
+              <span>Analytical Problem Solving</span>
+              <span>Data-Driven Decision Making</span>
+              <span>Business Intelligence</span>
+              <span>Technology Consulting</span>
+              <span>Critical Thinking</span>
             </div>
           </div>
         </div>
 
-        <div class="strengths reveal-on-scroll">
-          <h3>What I bring to a team</h3>
-          <ul>
-            <li><strong>Product craft</strong> Intuitive, responsive products from data schema to release.</li>
-            <li><strong>Full-stack architecture</strong> Decoupled REST services and fast, maintainable interfaces.</li>
-            <li><strong>Problem solving</strong> Clean solutions with attention to time and space complexity.</li>
-            <li><strong>Applied AI</strong> Spring AI pipelines, LLM document intelligence and automated evaluation.
-            </li>
-            <li><strong>Leadership</strong> Led a Top 40 / 229 hackathon team and mentored 80+ students.</li>
-            <li><strong>Reliability</strong> Input validation, integrity checks and rate limiting.</li>
-          </ul>
+        <!-- Interactive Technical Workflow Explorer -->
+        <div class="workflow-box reveal-on-scroll">
+          <div class="workflow-header">
+            <div>
+              <span class="meta-label">Technical Fluency</span>
+              <h3>Analytical Workflow Patterns</h3>
+            </div>
+            <div class="workflow-tabs" role="tablist" aria-label="Workflow examples">
+              <button type="button" class="wf-tab active" data-wf="sql" role="tab" aria-selected="true">SQL</button>
+              <button type="button" class="wf-tab" data-wf="python" role="tab" aria-selected="false">Python</button>
+              <button type="button" class="wf-tab" data-wf="dax" role="tab" aria-selected="false">Power BI DAX</button>
+            </div>
+          </div>
+          <div class="workflow-body">
+            <div class="workflow-meta">
+              <span id="wf-caption">Cohort revenue &amp; retention ranking using SQL window functions</span>
+              <button type="button" class="wf-copy-btn" id="wf-copy-btn" aria-label="Copy snippet">
+                <svg class="i" aria-hidden="true"><use href="#i-copy" /></svg><span>Copy</span>
+              </button>
+            </div>
+            <pre class="workflow-code"><code id="wf-code">SELECT
+  region,
+  DATE_TRUNC('month', order_date) AS billing_month,
+  SUM(net_revenue) AS monthly_revenue,
+  RANK() OVER (
+    PARTITION BY DATE_TRUNC('month', order_date)
+    ORDER BY SUM(net_revenue) DESC
+  ) AS region_rank
+FROM fact_orders
+WHERE status = 'completed'
+GROUP BY 1, 2;</code></pre>
+          </div>
         </div>
       </div>
     </section>
@@ -425,25 +405,42 @@
     <section class="section" id="experience">
       <div class="container">
         <div class="section-header">
+          <span class="section-kicker">Career</span>
           <h2 class="section-title">Experience</h2>
-          <p class="section-subtitle">Teaching 80+ learners built the technical communication I bring to team work.</p>
         </div>
+
         <div class="timeline">
           <div class="timeline-item reveal-on-scroll">
             <span class="timeline-node" aria-hidden="true"></span>
             <div class="card">
               <div class="timeline-header">
+                <h3>Associate Consultant Intern &ndash; Data &amp; Analytics</h3>
+                <span class="meta-date">Current</span>
+              </div>
+              <p class="timeline-company">Data &amp; Technology Consulting</p>
+              <ul class="check-list">
+                <li>Supporting data analysis, SQL querying, and Power BI reporting to help translate business
+                  requirements into structured analytical outputs.</li>
+                <li>Assisting with data cleaning, validation, and ETL workflow checks to maintain reporting accuracy.</li>
+                <li>Applying exploratory analysis and AI-assisted analytics workflows to surface clear, decision-ready
+                  insights.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-on-scroll">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="card">
+              <div class="timeline-header">
                 <h3>Programming Instructor</h3>
-                <span class="pill">Jul 2024 – Dec 2025</span>
+                <span class="meta-date">Jul 2024 &ndash; Dec 2025</span>
               </div>
               <p class="timeline-company">Anubhav Computer Institute, Mumbai</p>
               <ul class="check-list">
-                <li>Taught full-stack development, competitive programming and modern web technologies to 80+ students,
+                <li>Taught Python, database fundamentals, data structures, and web development to 80+ students, ranging
                   from school learners to working IT professionals.</li>
-                <li>Mentored learners in CS fundamentals, object-oriented programming, data structures and practical app
-                  building.</li>
-                <li>Adapted curriculum and explanations across skill levels, strengthening technical communication and
-                  mentoring.</li>
+                <li>Mentored learners on problem decomposition, debugging, and writing clean, maintainable code.</li>
+                <li>Adapted technical explanations across skill levels, strengthening stakeholder communication.</li>
               </ul>
             </div>
           </div>
@@ -451,96 +448,129 @@
       </div>
     </section>
 
-    <!-- LEADERSHIP -->
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Code &amp; Repositories</span>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-subtitle">Source code, utilities, and work-in-progress repositories are hosted on GitHub.</p>
+        </div>
+
+        <div class="deployment-note reveal-on-scroll">
+          <div class="deployment-note-title">
+            <svg class="i" aria-hidden="true"><use href="#i-info" /></svg>
+            <span>Note on Live Demos</span>
+          </div>
+          <p>For deployed web applications, the frontend is always available, while backend services hosted on free-tier
+            infrastructure may take a moment to load as they go through a cold start.</p>
+        </div>
+
+        <a class="repo-card reveal-on-scroll" href="https://github.com/bharatnadar64?tab=repositories" target="_blank"
+          rel="noopener noreferrer">
+          <div class="repo-card-icon">
+            <svg class="i" aria-hidden="true">
+              <use href="#i-gh" />
+            </svg>
+          </div>
+          <div class="repo-card-body">
+            <h3>github.com/bharatnadar64</h3>
+            <p>View my public repositories, coursework, and ongoing data analytics and software projects on GitHub.</p>
+          </div>
+          <div class="repo-card-action">
+            <span class="btn btn-secondary btn-sm">Open GitHub <svg class="i" aria-hidden="true"><use href="#i-ext" /></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP & CONSULTING ACTIVITIES -->
     <section class="section" id="leadership">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Leadership and technical activities</h2>
-          <p class="section-subtitle">Ownership shown through hackathons, event execution and architecture talks.</p>
+          <span class="section-kicker">Activities</span>
+          <h2 class="section-title">Leadership &amp; Technical Recognition</h2>
         </div>
+
         <div class="achievements-grid">
-          <div class="card feature reveal-on-scroll">
-            <span class="badge badge-cyan">Top 40 of 229 teams</span>
+          <div class="card reveal-on-scroll">
+            <span class="meta-label">Top 40 of 229 teams</span>
             <h3>IndiaNext Hackathon 2026</h3>
             <p class="role">Team Lead, CyberShield</p>
-            <p>Led the engineering team through a 24-hour national competition, managing task distribution and technical
-              delivery under tight deadlines.</p>
+            <p>Led the team through a 24-hour national competition, coordinating task breakdown and delivery under strict
+              deadlines.</p>
           </div>
           <div class="card reveal-on-scroll">
-            <span class="badge badge-ok">Pixels 2026</span>
+            <span class="meta-label">Technical Talk</span>
+            <h3>NEXORA 2026</h3>
+            <p class="role">Architecture Presentation</p>
+            <p>Presented an analysis of Flipkart&rsquo;s system architecture and scalability strategies, recognized for
+              clarity.</p>
+          </div>
+          <div class="card reveal-on-scroll">
+            <span class="meta-label">Pixels 2026</span>
             <h3>MindCompile at SIESCOMS Pixels</h3>
             <p class="role">Technical Event Lead</p>
-            <p>Ran a blind coding competition end to end: supervised participants, configured the platform and managed
-              live operations.</p>
+            <p>Organized and managed a competitive blind-coding event end to end, overseeing live operations and
+              platform stability.</p>
           </div>
           <div class="card reveal-on-scroll">
-            <span class="badge">Architecture talk</span>
-            <h3>NEXORA 2026</h3>
-            <p class="role">Technical presentation</p>
-            <p>Presented an analysis of Flipkart's architecture and scalability strategies and received formal
-              recognition for clarity.</p>
-          </div>
-          <div class="card reveal-on-scroll">
-            <span class="badge">Community</span>
+            <span class="meta-label">Community</span>
             <h3>Alumni Committee 2026</h3>
-            <p class="role">Active committee member</p>
-            <p>Managed alumni database operations, coordinated outreach and organized logistics for Alumni Meet 2026.
-            </p>
+            <p class="role">Active Committee Member</p>
+            <p>Managed alumni database records, coordinated outreach, and supported logistics for Alumni Meet 2026.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EDUCATION -->
+    <!-- EDUCATION & CERTIFICATIONS -->
     <section class="section" id="education">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Education and certifications</h2>
+          <span class="section-kicker">Credentials</span>
+          <h2 class="section-title">Education &amp; Certifications</h2>
         </div>
         <div class="edu-grid">
           <div class="stack">
             <div class="card reveal-on-scroll">
               <div class="timeline-header">
-                <h3>Master of Computer Applications</h3><span class="pill">2025 – Present</span>
+                <h3>Master of Computer Applications (MCA)</h3><span class="meta-date">2025 &ndash; Present</span>
               </div>
-              <p class="timeline-company">SIES College of Management Studies, Mumbai</p>
-              <p>Software engineering, distributed systems, algorithms and application architecture.</p>
+              <p class="timeline-company">SIES College of Management Studies (SIESCOMS), Mumbai</p>
+              <p>Coursework in database management systems, data structures, distributed systems, and software
+                architecture.</p>
             </div>
             <div class="card reveal-on-scroll">
               <div class="timeline-header">
-                <h3>B.Sc. Information Technology</h3><span class="pill">2022 – 2025</span>
+                <h3>B.Sc. Information Technology</h3><span class="meta-date">2022 &ndash; 2025</span>
               </div>
               <p class="timeline-company">N.G. Acharya &amp; D.K. Marathe College, Mumbai</p>
-              <p><strong class="grade">9.55 CGPA</strong> Rank holder throughout the degree.</p>
+              <p><strong class="grade">9.55 CGPA</strong> &middot; Rank holder throughout the degree.</p>
             </div>
             <div class="card reveal-on-scroll">
-              <h3>Entrance exams</h3>
+              <h3>Entrance Exams</h3>
               <ul class="plain-list">
-                <li><strong>NIMCET 2025:</strong> AIR 1050, MCA seat allotted at IIIT Vadodara.</li>
-                <li><strong>MCA CET 2025:</strong> State rank 607, seat allotted at SIESCOMS.</li>
+                <li><strong>NIMCET 2025:</strong> AIR 1050 (MCA seat allotted at IIIT Vadodara).</li>
+                <li><strong>MAH-MCA CET 2025:</strong> State Rank 607 (seat allotted at SIESCOMS).</li>
               </ul>
             </div>
           </div>
-          <div class="stack">
-            <div class="card cert reveal-on-scroll"><svg class="i">
-                <use href="#i-code" />
-              </svg>
+
+          <div class="stack" id="certifications">
+            <div class="card cert reveal-on-scroll">
+              <div>
+                <h4>Microsoft Certified: Azure AI Fundamentals (AZ-900)</h4>
+                <p>Microsoft</p>
+              </div>
+            </div>
+            <div class="card cert reveal-on-scroll">
               <div>
                 <h4>Getting Started with Competitive Programming</h4>
                 <p>NPTEL, IIT Gandhinagar &amp; IIT Madras</p>
               </div>
             </div>
-            <div class="card cert reveal-on-scroll"><svg class="i">
-                <use href="#i-code" />
-              </svg>
-              <div>
-                <h4>Azure AI Fundamentals (AZ-900)</h4>
-                <p>Microsoft</p>
-              </div>
-            </div>
-            <div class="card cert reveal-on-scroll"><svg class="i">
-                <use href="#i-code" />
-              </svg>
+            <div class="card cert reveal-on-scroll">
               <div>
                 <h4>Linux Fundamentals (RH104)</h4>
                 <p>Red Hat</p>
@@ -555,11 +585,12 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="contact-card reveal-on-scroll">
-          <h2 class="contact-headline">Want to discuss ideas or opportunities? Let's talk.</h2>
-          <p class="contact-copy">I'm looking for software engineering roles where I can build useful products and keep
-            growing as an engineer. Email is the fastest way to reach me.</p>
+          <span class="section-kicker">Connect</span>
+          <h2 class="contact-headline">Get in touch</h2>
+          <p class="contact-copy">Open to conversations around Data Analytics, Business Intelligence, Data Engineering,
+            and Technology Consulting. Email is the fastest way to reach me.</p>
           <div class="contact-grid">
-            <a href="mailto:bharatnadar64@gmail.com" class="btn btn-hire btn-lg"><svg class="i">
+            <a href="mailto:bharatnadar64@gmail.com" class="btn btn-primary btn-lg"><svg class="i">
                 <use href="#i-mail" />
               </svg>bharatnadar64@gmail.com</a>
             <button type="button" class="btn btn-secondary btn-lg" id="copy-email-btn"
@@ -569,10 +600,10 @@
             <a href="tel:+919969607140" class="btn btn-secondary btn-lg"><svg class="i">
                 <use href="#i-phone" />
               </svg>+91 99696 07140</a>
-            <a href="./assets/documents/bharat-resume.pdf" download="bharat-resume.pdf"
+            <a href="./assets/documents/bharat-resume.pdf" download="Bharat_Nadar_Resume.pdf"
               class="btn btn-secondary btn-lg"><svg class="i">
                 <use href="#i-dl" />
-              </svg>Download resume</a>
+              </svg>Download Resume</a>
           </div>
           <p class="contact-social">
             <a href="https://linkedin.com/in/bharat-nadar-80ab6426a" target="_blank"
@@ -580,6 +611,15 @@
             <a href="https://github.com/bharatnadar64" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://leetcode.com/u/bharatnadar64/" target="_blank" rel="noopener noreferrer">LeetCode</a>
           </p>
+
+          <form class="inquiry-form" id="inquiry-form" aria-label="Quick message composer">
+            <div class="inquiry-row">
+              <input type="text" id="inq-name" placeholder="Your name or company" aria-label="Your name or company" required>
+              <input type="text" id="inq-subject" placeholder="Subject (e.g., Data Analyst Role)" aria-label="Subject" required>
+            </div>
+            <textarea id="inq-message" rows="3" placeholder="Write a short note..." aria-label="Message" required></textarea>
+            <button type="submit" class="btn btn-primary btn-sm">Compose in Email App</button>
+          </form>
         </div>
       </div>
     </section>
@@ -587,7 +627,8 @@
 
   <footer class="site-footer">
     <div class="container footer-container">
-      <div><strong>Bharat Nadar</strong><small>Software Developer, Mumbai, India</small></div>
+      <div><strong>Bharat Nadar</strong><small>Associate Consultant Intern &ndash; Data &amp; Analytics &middot;
+          Mumbai, India</small></div>
       <div class="footer-end">
         <small>&copy; <span id="current-year">2026</span> Bharat Nadar</small>
         <button type="button" class="btn btn-secondary btn-sm" id="back-to-top" aria-label="Back to top of page">Back to
@@ -598,11 +639,11 @@
 
   <!-- Mobile sticky action bar -->
   <div class="action-bar" id="action-bar">
-    <a href="mailto:bharatnadar64@gmail.com" class="btn btn-hire btn-sm"><svg class="i">
+    <a href="mailto:bharatnadar64@gmail.com" class="btn btn-primary btn-sm"><svg class="i">
         <use href="#i-mail" />
       </svg>Email</a>
-    <a href="./assets/documents/bharat-resume.pdf" download="bharat-resume.pdf" class="btn btn-secondary btn-sm"><svg
-        class="i">
+    <a href="./assets/documents/bharat-resume.pdf" download="Bharat_Nadar_Resume.pdf"
+      class="btn btn-secondary btn-sm"><svg class="i">
         <use href="#i-dl" />
       </svg>Resume</a>
     <a href="https://linkedin.com/in/bharat-nadar-80ab6426a" target="_blank" rel="noopener noreferrer"
@@ -615,6 +656,57 @@
     <svg class="i">
       <use href="#i-check" />
     </svg><span class="toast-message">Email address copied to clipboard!</span>
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <div class="modal-backdrop" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="resume-modal-title">Resume &mdash; Bharat Nadar</h2>
+        <div class="modal-actions">
+          <a href="./assets/documents/bharat-resume.pdf" download="Bharat_Nadar_Resume.pdf" class="btn btn-primary btn-sm">
+            <svg class="i" aria-hidden="true"><use href="#i-dl" /></svg>Download PDF
+          </a>
+          <button type="button" class="btn btn-secondary btn-sm" id="close-resume-modal" aria-label="Close resume preview">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe src="./assets/documents/bharat-resume.pdf" title="Bharat Nadar Resume PDF" class="resume-frame"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-labelledby="cmd-modal-title" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-header">
+        <span id="cmd-modal-title">Quick Actions</span>
+        <button type="button" class="cmd-close" id="close-cmd-modal" aria-label="Close quick menu">Esc</button>
+      </div>
+      <div class="cmd-list" role="menu">
+        <button type="button" class="cmd-item" data-cmd="resume" role="menuitem">
+          <span>View &amp; Download Resume</span><kbd>PDF</kbd>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="copy-email" role="menuitem">
+          <span>Copy Email Address (bharatnadar64@gmail.com)</span><kbd>Copy</kbd>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="theme" role="menuitem">
+          <span>Toggle Bright / Dark Theme</span><kbd>Theme</kbd>
+        </button>
+        <a href="https://github.com/bharatnadar64?tab=repositories" target="_blank" rel="noopener noreferrer" class="cmd-item" role="menuitem">
+          <span>Open GitHub Repositories</span><kbd>External</kbd>
+        </a>
+        <a href="https://linkedin.com/in/bharat-nadar-80ab6426a" target="_blank" rel="noopener noreferrer" class="cmd-item" role="menuitem">
+          <span>Open LinkedIn Profile</span><kbd>External</kbd>
+        </a>
+        <a href="#skills" class="cmd-item" data-cmd="nav" role="menuitem">
+          <span>Jump to Technical Skills &amp; Workflows</span><kbd>#skills</kbd>
+        </a>
+        <a href="#experience" class="cmd-item" data-cmd="nav" role="menuitem">
+          <span>Jump to Experience</span><kbd>#experience</kbd>
+        </a>
+      </div>
+    </div>
   </div>
 
   <script src="./script.js"></script>
